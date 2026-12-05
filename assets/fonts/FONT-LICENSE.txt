@@ -1,0 +1,3 @@
+Golos Text (ParaType) и Cormorant Garamond (Christian Thalmann / Catharsis Fonts) — шрифты под лицензией SIL Open Font License 1.1 (OFL).
+Файлы *.woff2 — подмножества (кириллица, латиница, знаки) исходных шрифтов из набора Google Fonts. Лежат локально, с внешних серверов не загружаются.
+Лицензия допускает свободное использование на сайтах, в том числе коммерческих. Текст лицензии: https://openfontlicense.org
