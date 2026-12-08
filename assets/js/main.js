@@ -146,7 +146,7 @@
   }
 
   /* ---------- calculator (animated numbers) ---------- */
-  var SUPPORT=14900, IMPL=89000;
+  var SUPPORT=9900, SUPPORT_FULL=14900, IMPL=89000, IMPL_FIRST=62300;
   function num(el,min,max){
     var v=parseFloat(String(el.value).replace(",",".").replace(/\s/g,""));
     if(!isFinite(v)) v=0;
@@ -172,13 +172,16 @@
     var lost=a*(b/100)*(c/100)*d, back=lost*(e/100), net=back-SUPPORT;
     tween("o-lost",lost); tween("o-back",back); tween("o-net",net,true);
     var v=$("o-verdict");
+    var months=function(price){
+      var m=price/net;
+      return m<1?"меньше месяца":fmt.format(Math.ceil(m))+" мес.";
+    };
     if(lost===0){
       v.textContent="Введите свои цифры: расчёт пересчитывается сразу.";
     }else if(net<=0){
-      v.textContent="При этих цифрах возвращённая выручка не покрывает поддержку ("+rub(SUPPORT)+"/мес). Бот вам сейчас, скорее всего, не нужен. Лучше честно проверить цифры, чем покупать лишнее.";
+      v.textContent="При этих цифрах возвращённая выручка не покрывает тариф «Лайт» ("+rub(SUPPORT)+"/мес). «Полный» — "+rub(SUPPORT_FULL)+"/мес. Бот вам сейчас, скорее всего, не нужен. Лучше честно проверить цифры, чем покупать лишнее.";
     }else{
-      var m=IMPL/net;
-      v.textContent="При этих допущениях бот приносит около "+rub(net)+" в месяц сверх стоимости поддержки. Внедрение ("+rub(IMPL)+", пилот 29\u00a0000\u00a0\u20bd засчитывается) окупилось бы примерно за "+(m<1?"меньше месяца":fmt.format(Math.ceil(m))+" мес.")+" Это расчёт, а не обещание результата.";
+      v.textContent="При этих допущениях бот приносит около "+rub(net)+" в месяц сверх тарифа «Лайт» ("+rub(SUPPORT)+"/мес). «Полный» — "+rub(SUPPORT_FULL)+"/мес. Внедрение первым клиентам ("+rub(IMPL_FIRST)+", пилот 29\u00a0000\u00a0\u20bd засчитывается) окупилось бы примерно за "+months(IMPL_FIRST)+". Обычная цена ("+rub(IMPL)+") — за "+months(IMPL)+". Это расчёт, а не обещание результата.";
     }
   }
   ["c-a","c-b","c-c","c-d","c-e"].forEach(function(i){var el=$(i);if(el) el.addEventListener("input",calc)});
