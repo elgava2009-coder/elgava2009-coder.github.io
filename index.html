@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-src 'none'; worker-src 'none'">
 <title>ИИ-менеджер заявок для клиник, стоматологий и автосервисов в Тюмени — Vesper</title>
 <meta name="description" content="ИИ-менеджер заявок для стоматологий, клиник, косметологий и автосервисов Тюмени: отвечает клиентам в MAX, VK и на сайте, собирает заявки. Пилот 29 000 ₽, запуск за 7 рабочих дней или возврат пилота.">
 <link rel="canonical" href="https://elgava2009-coder.github.io/">
@@ -33,10 +33,9 @@
 <link rel="stylesheet" href="assets/css/style.css">
 
 <!--
-=====================================================================
-СЧЁТЧИКИ ПОСЕЩАЕМОСТИ — ВЫКЛЮЧЕНЫ (закомментированы). Сайт не собирает данные.
+Счётчики посещаемости выключены. Сайт не собирает данные.
 
-ПЕРЕД ВКЛЮЧЕНИЕМ ЛЮБОГО СЧЁТЧИКА (cookie, IP и данные об устройстве
+Перед подключением любого счётчика (cookie, IP и данные об устройстве
 считаются персональными данными, 152-ФЗ):
   1) дописать счётчик в политику конфиденциальности (privacy.html) и проверить текст у юриста;
   2) заменить нижнее уведомление на отдельное согласие и грузить код счётчика
@@ -44,26 +43,18 @@
   3) указать счётчик в уведомлении в Роскомнадзор об обработке ПДн;
   4) обновить подвал и баннер: сейчас там сказано, что счётчиков нет.
 
-ОСНОВНОЙ ВАРИАНТ — ЯНДЕКС МЕТРИКА (российский оператор).
-Возьмите актуальный код в кабинете Метрики (metrika.yandex.ru) и вставьте вместо шаблона:
+Основной вариант — Яндекс Метрика (российский оператор). Код из кабинета
+Метрики нужно положить во внешний файл своего домена и подключить его
+отдельным тегом с атрибутом src. Вставлять код прямо в страницу нельзя:
+политика CSP разрешает только скрипты с этого сайта.
 
-<script>
-   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
-   m[i].l=1*new Date();
-   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
-   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
-   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
-   ym(НОМЕР_СЧЁТЧИКА, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true});
-</script>
-<noscript><div><img src="https://mc.yandex.ru/watch/НОМЕР_СЧЁТЧИКА" style="position:absolute;left:-9999px" alt=""></div></noscript>
-
-GOOGLE ANALYTICS — НЕ РЕКОМЕНДУЕТСЯ (РИСК).
-По разъяснениям Минцифры (письмо от 12.05.2025 № П25-44929) и РКН GA — это
-трансграничная передача персональных данных россиян: нужно отдельное уведомление РКН
-до начала передачи и сведения о защите от Google; США нет в перечне стран с адекватной
-защитой; при сборе данные россиян нельзя записывать в зарубежные базы (ст. 18 ч. 5).
-Штрафы по ст. 13.11 КоАП. Если всё же нужен GA — только после консультации юриста.
-=====================================================================
+Google Analytics не рекомендуется: по разъяснениям Минцифры (письмо от
+12.05.2025 № П25-44929) и РКН это трансграничная передача персональных
+данных россиян. Нужны отдельное уведомление РКН до начала передачи и
+сведения о защите на стороне Google. США нет в перечне стран с адекватной
+защитой. При сборе данные россиян нельзя записывать в зарубежные базы
+(ст. 18 ч. 5 152-ФЗ). Штрафы — ст. 13.11 КоАП. Подключать только после
+консультации юриста.
 -->
 
 <script type="application/ld+json">
@@ -117,17 +108,17 @@ GOOGLE ANALYTICS — НЕ РЕКОМЕНДУЕТСЯ (РИСК).
       Vesper
     </a>
     <nav class="nav" id="menu" aria-label="Разделы сайта">
-      <a href="#how" style="--i:0">Как работает</a>
-      <a href="#niches" style="--i:1">Для кого</a>
-      <a href="#calc" style="--i:2">Калькулятор</a>
-      <a href="#prices" style="--i:3">Цены</a>
-      <a href="#guarantee" style="--i:4">Гарантия</a>
-      <a href="#check" style="--i:5">Как выбрать</a>
-      <a href="#faq" style="--i:6">Вопросы</a>
-      <a href="#contacts" style="--i:7">Контакты</a>
-      <a class="btn btn-gold m-only" href="https://max.ru/se15282588_bot" target="_blank" rel="noopener noreferrer" style="--i:8">Попробовать демо-бота</a>
-      <a class="btn btn-line m-only" href="tel:+79935432862" style="--i:9">Позвонить</a>
-      <span class="m-chan m-only" style="--i:10"><a href="https://t.me/vesper_tmn" target="_blank" rel="noopener noreferrer">Наш канал в Telegram</a><a href="https://max.ru/channel_VesperAI" target="_blank" rel="noopener noreferrer">Наш канал в MAX</a></span>
+      <a href="#how">Как работает</a>
+      <a href="#niches">Для кого</a>
+      <a href="#calc">Калькулятор</a>
+      <a href="#prices">Цены</a>
+      <a href="#guarantee">Гарантия</a>
+      <a href="#check">Как выбрать</a>
+      <a href="#faq">Вопросы</a>
+      <a href="#contacts">Контакты</a>
+      <a class="btn btn-gold m-only" href="https://max.ru/se15282588_bot" target="_blank" rel="noopener noreferrer">Попробовать демо-бота</a>
+      <a class="btn btn-line m-only" href="tel:+79935432862">Позвонить</a>
+      <span class="m-chan m-only"><a href="https://t.me/vesper_tmn" target="_blank" rel="noopener noreferrer">Наш канал в Telegram</a><a href="https://max.ru/channel_VesperAI" target="_blank" rel="noopener noreferrer">Наш канал в MAX</a></span>
     </nav>
     <a class="btn btn-gold btn-sm hdr-cta" href="https://max.ru/se15282588_bot" target="_blank" rel="noopener noreferrer">Демо-бот</a>
     <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><span></span><span></span></button>
@@ -141,19 +132,19 @@ GOOGLE ANALYTICS — НЕ РЕКОМЕНДУЕТСЯ (РИСК).
   <div class="wrap">
     <div>
       <span class="eyebrow rv">Тюмень · клиники · стоматологии · косметологии · автосервисы</span>
-      <h1 id="h1" class="rv" style="--d:.08s">ИИ-менеджер заявок для&nbsp;клиник и автосервисов <em>Тюмени</em></h1>
-      <p class="sub rv" style="--d:.16s">Чат-бот отвечает клиентам в MAX, VK и на сайте за секунды, в том числе вечером и в выходные, собирает имя, телефон и услугу и передаёт заявку администратору. Запуск за 7 рабочих дней, а демо-бота можно проверить прямо сейчас, без регистрации.</p>
-      <div class="cta rv" style="--d:.24s">
+      <h1 id="h1" class="d08 rv">ИИ-менеджер заявок для&nbsp;клиник и автосервисов <em>Тюмени</em></h1>
+      <p class="d16 sub rv">Чат-бот отвечает клиентам в MAX, VK и на сайте за секунды, в том числе вечером и в выходные, собирает имя, телефон и услугу и передаёт заявку администратору. Запуск за 7 рабочих дней, а демо-бота можно проверить прямо сейчас, без регистрации.</p>
+      <div class="d24 cta rv">
         <a class="btn btn-gold" href="https://max.ru/se15282588_bot" target="_blank" rel="noopener noreferrer">Проверить демо-бота за 2 минуты <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="btn btn-line" href="tel:+79935432862">Позвонить</a>
       </div>
-      <div class="note rv" style="--d:.32s">
+      <div class="d32 note rv">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 3.5v6c0 5-3.4 9-8 10.5-4.6-1.5-8-5.5-8-10.5v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
-        <span><b>Гарантия запуска.</b> Не запущу бота за 7 рабочих дней — верну 29 000 ₽ за пилот в течение 10 рабочих дней. <a href="#guarantee" style="color:var(--gold2)">Условия</a></span>
+        <span><b>Гарантия запуска.</b> Не запущу бота за 7 рабочих дней — верну 29 000 ₽ за пилот в течение 10 рабочих дней. <a href="#guarantee" class="ink-gold">Условия</a></span>
       </div>
     </div>
 
-    <aside class="phone rv" style="--d:.2s" aria-label="Пример диалога с ботом (иллюстрация)">
+    <aside class="d20 phone rv" aria-label="Пример диалога с ботом (иллюстрация)">
       <div class="phone-h">
         <span class="av"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.4L21 10l-5.2 4 1.8 6.6L12 17l-5.6 3.6L8.2 14 3 10l6.6-1.6z"/></svg></span>
         <div><b>Ассистент клиники</b><small>отвечает за секунды</small></div>
@@ -173,8 +164,8 @@ GOOGLE ANALYTICS — НЕ РЕКОМЕНДУЕТСЯ (РИСК).
 <section class="facts" aria-label="Коротко о условиях">
   <div class="wrap">
     <div class="fact rv"><b><span data-count="7">7</span></b><span>рабочих дней до запуска бота</span></div>
-    <div class="fact rv" style="--d:.1s"><b><span data-count="29000">29 000</span> ₽</b><span>пилот, засчитывается во внедрение</span></div>
-    <div class="fact rv" style="--d:.2s"><b><span data-count="10">10</span></b><span>рабочих дней на возврат, если не запущу</span></div>
+    <div class="d10 fact rv"><b><span data-count="29000">29 000</span> ₽</b><span>пилот, засчитывается во внедрение</span></div>
+    <div class="d20 fact rv"><b><span data-count="10">10</span></b><span>рабочих дней на возврат, если не запущу</span></div>
   </div>
 </section>
 
@@ -183,30 +174,30 @@ GOOGLE ANALYTICS — НЕ РЕКОМЕНДУЕТСЯ (РИСК).
     <div class="sec-h rv"><span class="eyebrow">Знакомо?</span><h2 id="h-pain">Заявки теряются там, где <em>никто не отвечает</em></h2><p class="sub">Клиент, которому не ответили в первый час, нередко пишет в следующую клинику или сервис.</p></div>
     <div class="pain-list">
       <div class="pain-item rv"><span class="n">01</span><div><h3>Администратор занят</h3><p>Звонит второй клиент, пока вы разговариваете с первым.</p></div></div>
-      <div class="pain-item rv" style="--d:.08s"><span class="n">02</span><div><h3>Вечерние сообщения</h3><p>Обращения после закрытия ждут ответа до утра.</p></div></div>
+      <div class="d08 pain-item rv"><span class="n">02</span><div><h3>Вечерние сообщения</h3><p>Обращения после закрытия ждут ответа до утра.</p></div></div>
       <div class="pain-item rv"><span class="n">03</span><div><h3>Одни и те же вопросы</h3><p>Цена, адрес и график съедают время регистратуры и приёмщика.</p></div></div>
-      <div class="pain-item rv" style="--d:.08s"><span class="n">04</span><div><h3>Непонятно, откуда клиент</h3><p>Заявки приходят из звонков, мессенджеров и форм, а источник не виден.</p></div></div>
+      <div class="d08 pain-item rv"><span class="n">04</span><div><h3>Непонятно, откуда клиент</h3><p>Заявки приходят из звонков, мессенджеров и форм, а источник не виден.</p></div></div>
     </div>
   </div>
 </section>
 
-<section id="how" aria-labelledby="h-how" style="padding-top:0">
+<section id="how" aria-labelledby="h-how" class="pt0">
   <div class="wrap">
     <div class="sec-h rv"><span class="eyebrow">Как это работает</span><h2 id="h-how">Чат-бот для заявок: <em>просто и&nbsp;быстро</em></h2><p class="sub">Настраивается под ваш прайс, график и тон общения. Один и тот же запуск подходит клинике, косметологии и автосервису: меняются прайс, вопросы и правила передачи человеку.</p></div>
     <div class="grid g3">
       <div class="card step rv"><span class="num">01</span><h3>Вы присылаете данные</h3><p>Прайс, график работы и адреса.</p></div>
-      <div class="card step rv" style="--d:.1s"><span class="num">02</span><h3>Я настраиваю бота</h3><p>Под ваши услуги и тон общения вашего бизнеса.</p></div>
-      <div class="card step rv" style="--d:.2s"><span class="num">03</span><h3>За 7 рабочих дней запуск</h3><p>Бот принимает заявки, а администратор получает их готовыми к звонку.</p></div>
+      <div class="d10 card step rv"><span class="num">02</span><h3>Я настраиваю бота</h3><p>Под ваши услуги и тон общения вашего бизнеса.</p></div>
+      <div class="d20 card step rv"><span class="num">03</span><h3>За 7 рабочих дней запуск</h3><p>Бот принимает заявки, а администратор получает их готовыми к звонку.</p></div>
     </div>
 
     <div class="grid g2 dd">
-      <div class="card rv"><h3>Что делает бот</h3><ul class="list" style="margin-top:22px">
+      <div class="card rv"><h3>Что делает бот</h3><ul class="list">
         <li>Отвечает на типовые вопросы по вашему прайсу и графику.</li>
         <li>Собирает заявку: имя, телефон, услугу, удобное время.</li>
         <li>Передаёт заявку администратору в рабочий чат.</li>
         <li>Подсвечивает обращения вне рабочих часов.</li>
         <li>Если ответа нет в ваших материалах, зовёт человека, а не выдумывает.</li></ul></div>
-      <div class="card rv" style="--d:.1s"><h3>Чего бот не делает</h3><ul class="list no" style="margin-top:22px">
+      <div class="d10 card rv"><h3>Чего бот не делает</h3><ul class="list no">
         <li>Не ставит диагнозы и не даёт медицинских советов.</li>
         <li>Не собирает сведения о здоровье.</li>
         <li>Не заменяет администратора: запись подтверждает человек.</li>
@@ -216,52 +207,52 @@ GOOGLE ANALYTICS — НЕ РЕКОМЕНДУЕТСЯ (РИСК).
     <div class="tl-wrap">
       <h3 class="rv">Как проходит запуск: 7 дней</h3>
       <div class="tl rv" id="tl">
-        <div class="tl-i" style="--i:0"><b>День 1</b><span>Знакомство, прайс, график, адреса.</span></div>
-        <div class="tl-i" style="--i:1"><b>Дни 2–3</b><span>Сценарии диалога и база ответов.</span></div>
-        <div class="tl-i" style="--i:2"><b>Дни 4–5</b><span>Подключение MAX, VK или сайта.</span></div>
-        <div class="tl-i" style="--i:3"><b>День 6</b><span>Тест на вашем персонале.</span></div>
-        <div class="tl-i" style="--i:4"><b>День 7</b><span>Запуск и первый отчёт.</span></div>
+        <div class="tl-i"><b>День 1</b><span>Знакомство, прайс, график, адреса.</span></div>
+        <div class="tl-i"><b>Дни 2–3</b><span>Сценарии диалога и база ответов.</span></div>
+        <div class="tl-i"><b>Дни 4–5</b><span>Подключение MAX, VK или сайта.</span></div>
+        <div class="tl-i"><b>День 6</b><span>Тест на вашем персонале.</span></div>
+        <div class="tl-i"><b>День 7</b><span>Запуск и первый отчёт.</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="niches" aria-labelledby="h-niches" style="padding-top:0">
+<section id="niches" aria-labelledby="h-niches" class="pt0">
   <div class="wrap">
     <div class="sec-h rv"><span class="eyebrow">Для кого</span><h2 id="h-niches">Один бот, <em>четыре сценария</em></h2><p class="sub">Настройка идёт под ваш прайс и правила. Ниже — что бот делает и где передаёт разговор человеку в каждой нише. Диалоги и вопросы ниже — примеры сценария, не реальные кейсы.</p></div>
     <div class="grid g2">
       <div class="card rv"><h3>Стоматологии</h3>
-        <p style="margin:12px 0 18px">Типовые вопросы: «сколько стоит консультация», «есть ли приём в субботу», «как записаться к хирургу».</p>
+        <p class="blurb">Типовые вопросы: «сколько стоит консультация», «есть ли приём в субботу», «как записаться к хирургу».</p>
         <ul class="list"><li>Цены по вашему прайсу, адреса, график врачей, удобное время для записи.</li><li>Боль, отёк, кровотечение: бот не обсуждает, показывает 112/103 и зовёт администратора.</li></ul></div>
-      <div class="card rv" style="--d:.08s"><h3>Клиники и косметологии</h3>
-        <p style="margin:12px 0 18px">Типовые вопросы: «сколько длится процедура», «как подготовиться», «можно ли перенести запись».</p>
+      <div class="d08 card rv"><h3>Клиники и косметологии</h3>
+        <p class="blurb">Типовые вопросы: «сколько длится процедура», «как подготовиться», «можно ли перенести запись».</p>
         <ul class="list"><li>Цена, длительность, подготовка и перенос: по материалам вашей клиники.</li><li>Показания, состояние кожи, диагнозы и лекарства: только специалист, бот передаёт вопрос ему.</li></ul></div>
       <div class="card rv"><h3>Автосервисы и шиномонтаж</h3>
-        <p style="margin:12px 0 18px">Типовые вопросы: «сколько стоит ТО», «когда можно на шиномонтаж», «есть ли окно на завтра».</p>
+        <p class="blurb">Типовые вопросы: «сколько стоит ТО», «когда можно на шиномонтаж», «есть ли окно на завтра».</p>
         <ul class="list"><li>Собирает марку, модель, год, пробег, услугу и удобное время, передаёт заявку приёмщику.</li><li>Итоговую цену ремонта называет мастер после диагностики, бот не гадает.</li></ul></div>
-      <div class="card rv" style="--d:.08s"><h3>Что общего</h3>
-        <p style="margin:12px 0 18px">Любой бизнес, где клиент пишет вечером, а ответа ждёт сразу.</p>
+      <div class="d08 card rv"><h3>Что общего</h3>
+        <p class="blurb">Любой бизнес, где клиент пишет вечером, а ответа ждёт сразу.</p>
         <ul class="list"><li>Вечер, выходные и занятая линия: заявка не теряется.</li><li>Администратор получает готовую карточку: имя, телефон, услуга, время.</li></ul></div>
     </div>
 
-    <div class="grid g2 dd" style="margin-top:20px">
-      <div class="card rv"><h3>Входит в запуск за 7 рабочих дней</h3><ul class="list" style="margin-top:22px">
+    <div class="grid g2 dd">
+      <div class="card rv"><h3>Входит в запуск за 7 рабочих дней</h3><ul class="list">
         <li>Бот в согласованных каналах: MAX, VK или сайт.</li>
         <li>Ответы по вашему прайсу, графику и адресам.</li>
         <li>Сбор заявки и передача администратору в рабочий чат.</li>
         <li>Тест на вашем персонале и первый отчёт на 7-й день.</li></ul></div>
-      <div class="card rv" style="--d:.1s"><h3>Отдельная задача: оцениваю до оплаты</h3><ul class="list no" style="margin-top:22px">
+      <div class="d10 card rv"><h3>Отдельная задача: оцениваю до оплаты</h3><ul class="list no">
         <li>Запись напрямую в YCLIENTS, МИС, 1С:Альфа-Авто, amoCRM или Битрикс24: сначала проверяю, есть ли у вашей системы доступный интерфейс, и называю срок и стоимость до оплаты.</li>
         <li>Голосовой бот для телефонных звонков: в этот запуск не входит.</li></ul></div>
     </div>
   </div>
 </section>
 
-<section class="demo" id="demo" aria-labelledby="h-demo" style="padding-bottom:clamp(84px,12vw,150px)">
+<section class="demo" id="demo" aria-labelledby="h-demo">
   <div class="wrap">
     <div class="band rv">
       <div>
-        <span class="eyebrow" style="margin-bottom:22px">Демо</span>
+        <span class="mb22 eyebrow">Демо</span>
         <h2 id="h-demo">Проверьте бота <em>сами</em></h2>
         <p class="sub">Откройте демо-бота в MAX и напишите ему как клиент: спросите про цену, график, запись или срочный случай. В демо две вымышленные компании: стоматология «Демо-дент» и автосервис «Демо-авто». А на звонке в 15 минут я покажу, как то же будет выглядеть на вашем прайсе.</p>
       </div>
@@ -270,7 +261,7 @@ GOOGLE ANALYTICS — НЕ РЕКОМЕНДУЕТСЯ (РИСК).
   </div>
 </section>
 
-<section id="calc" aria-labelledby="h-calc" style="padding-top:0">
+<section id="calc" aria-labelledby="h-calc" class="pt0">
   <div class="wrap">
     <div class="sec-h rv"><span class="eyebrow">Калькулятор</span><h2 id="h-calc">Сколько вы теряете на <em>неотвеченных заявках</em></h2><p class="sub">Потери в месяц = обращения × доля без ответа в первый час × доля, которая записалась бы × средний чек первого визита. Цифры в полях — условный пример, подставьте свои.</p></div>
     <div class="calc">
@@ -281,7 +272,7 @@ GOOGLE ANALYTICS — НЕ РЕКОМЕНДУЕТСЯ (РИСК).
         <div class="field"><label for="c-d">Средний чек первого визита</label><div class="in"><input id="c-d" type="number" inputmode="numeric" min="0" step="100" value="5000"><span>₽</span></div></div>
         <div class="field"><label for="c-e">Какую часть потерь вернёт бот <span class="hint">допущение: 40% условно, меняйте по своим ощущениям</span></label><div class="in"><input id="c-e" type="number" inputmode="decimal" min="0" max="100" step="5" value="40"><span>%</span></div></div>
       </form>
-      <div class="res rv" style="--d:.12s" aria-live="polite">
+      <div class="d12 res rv" aria-live="polite">
         <h3>Расчёт на ваших цифрах</h3>
         <div class="row"><span>Потери в месяц</span><b id="o-lost">—</b></div>
         <div class="row"><span>Вернёт бот (по допущению)</span><b id="o-back">—</b></div>
@@ -298,27 +289,27 @@ GOOGLE ANALYTICS — НЕ РЕКОМЕНДУЕТСЯ (РИСК).
   </div>
 </section>
 
-<section id="prices" aria-labelledby="h-prices" style="padding-top:0">
+<section id="prices" aria-labelledby="h-prices" class="pt0">
   <div class="wrap">
     <div class="sec-h rv"><span class="eyebrow">Цены</span><h2 id="h-prices">Сколько <em>стоит</em></h2><p class="sub">Три шага: проверить на своём прайсе, внедрить полностью, поддерживать. Сумма пилота засчитывается во внедрение.</p></div>
     <div class="grid g2">
       <div class="card price hl rv"><span class="tag">Начать с него</span><h3>Пилот</h3><div class="p">29 000 ₽</div>
         <p>Бот на вашем прайсе и графике, тест и запуск. Сумма засчитывается во внедрение.</p>
         <ul class="list"><li>Гарантия запуска за 7 рабочих дней</li><li>Можно остановиться после пилота</li></ul></div>
-      <div class="card price rv" style="--d:.1s"><h3>Внедрение</h3><div class="p"><s>89 000 ₽</s><span>62 300 ₽</span></div>
+      <div class="d10 card price rv"><h3>Внедрение</h3><div class="p"><s>89 000 ₽</s><span>62 300 ₽</span></div>
         <p>Первым клиентам — скидка 30% на внедрение: 62 300 ₽ вместо 89 000 ₽ в обмен на согласие опубликовать кейс. Обычная цена — 89 000 ₽, пилот засчитывается.</p>
         <p>Полная настройка, подключение каналов, база ответов, обучение администраторов.</p></div>
     </div>
-    <div class="grid g2" style="margin-top:20px">
+    <div class="mt20 grid g2">
       <div class="card price rv"><h3>Поддержка «Лайт»</h3><div class="p">9 900 ₽<small>/ мес</small></div>
         <p>Чтобы бот работал и прайс не устаревал. Новых сценариев в этом тарифе нет.</p>
         <ul class="list"><li>Доступность бота и исправление ошибок</li><li>Расходы на нейросеть и хостинг входят в абонентку</li><li>До 2 небольших правок текста или прайса в месяц</li><li>Ежемесячный отчёт</li></ul></div>
-      <div class="card price rv" style="--d:.1s"><h3>Поддержка «Полный»</h3><div class="p">14 900 ₽<small>/ мес</small></div>
+      <div class="d10 card price rv"><h3>Поддержка «Полный»</h3><div class="p">14 900 ₽<small>/ мес</small></div>
         <p>Всё, что в «Лайте», плюс сценарии и разбор диалогов.</p>
         <ul class="list"><li>Всё из тарифа «Лайт»</li><li>Расходы на нейросеть и хостинг входят в абонентку</li><li>Правки сценариев и прайса без лимита, новые сценарии</li><li>Ответ в приоритете в тот же рабочий день</li><li>Разбор диалогов за месяц и доработки по нему</li></ul></div>
     </div>
-    <div class="card rv" style="margin-top:20px"><h3>Пример расчёта окупаемости</h3>
-      <p style="margin:12px 0 18px">Это арифметика, а не прогноз. Допустим, первый визит приносит вам 5&nbsp;000 ₽. Запись считается покрытой, только если суммы визитов хватает на цену целиком.</p>
+    <div class="mt20 card rv"><h3>Пример расчёта окупаемости</h3>
+      <p class="blurb">Это арифметика, а не прогноз. Допустим, первый визит приносит вам 5&nbsp;000 ₽. Запись считается покрытой, только если суммы визитов хватает на цену целиком.</p>
       <ul class="list"><li>«Лайт», 9&nbsp;900 ₽ в месяц, перекрывается двумя дополнительными записями (9&nbsp;900 ÷ 5&nbsp;000 = 1,98). Одной записи в 5&nbsp;000 ₽ не хватает.</li><li>«Полный», 14&nbsp;900 ₽ в месяц, перекрывается тремя записями (14&nbsp;900 ÷ 5&nbsp;000 = 2,98).</li><li>Пилот 29&nbsp;000 ₽ — шесть таких записей (29&nbsp;000 ÷ 5&nbsp;000 = 5,8). Внедрение 89&nbsp;000 ₽ — восемнадцать (89&nbsp;000 ÷ 5&nbsp;000 = 17,8). Первым клиентам 62&nbsp;300 ₽ — тринадцать (62&nbsp;300 ÷ 5&nbsp;000 = 12,46): двенадцати по 5&nbsp;000 ₽ не хватает.</li><li>Подставьте свой чек в калькулятор выше: из выручки там вычитается «Лайт», 9&nbsp;900 ₽. Если разница получится отрицательной, бот вам сейчас не нужен, и я так и скажу.</li></ul></div>
     <p class="fine rv">Расходы на нейросеть и хостинг входят в абонентку. Состав тарифа фиксируется в договоре до оплаты. Самозанятый, НДС нет.</p>
   </div>
@@ -327,12 +318,12 @@ GOOGLE ANALYTICS — НЕ РЕКОМЕНДУЕТСЯ (РИСК).
 <section class="guar" id="guarantee" aria-labelledby="h-guar">
   <div class="wrap">
     <div class="rv">
-      <span class="eyebrow" style="margin-bottom:26px">Гарантия запуска</span>
+      <span class="mb26 eyebrow">Гарантия запуска</span>
       <h2 id="h-guar">7 рабочих дней. <em>Иначе возврат&nbsp;29&nbsp;000&nbsp;₽</em></h2>
       <p class="sub">Если в течение 7 рабочих дней я не запускаю бота в согласованном канале по согласованному сценарию, я <b>возвращаю оплату пилота (29 000 ₽) полностью</b>. Возврат — в течение 10 рабочих дней.</p>
       <p class="sub">Выручку клиники я не гарантирую: гарантия касается запуска, а не результата в деньгах.</p>
     </div>
-    <div class="rv" style="--d:.12s">
+    <div class="d12 rv">
       <h3>Условия</h3>
       <ul class="list">
         <li>Срок начинается, когда поступила оплата, клиника передала прайс, график, адреса и доступы и стороны согласовали сценарий.</li>
@@ -343,24 +334,24 @@ GOOGLE ANALYTICS — НЕ РЕКОМЕНДУЕТСЯ (РИСК).
   </div>
 </section>
 
-<section id="check" aria-labelledby="h-check" style="padding-top:0">
+<section id="check" aria-labelledby="h-check" class="pt0">
   <div class="wrap">
     <div class="sec-h rv"><span class="eyebrow">Как выбрать</span><h2 id="h-check">Шесть вопросов <em>любому подрядчику</em></h2><p class="sub">Задайте их мне и всем, кого сравниваете: ответ «зависит» без пояснений — повод насторожиться. Мои ответы ниже; их можно проверить в демо-боте.</p></div>
     <div class="grid g2">
-      <div class="card rv"><h3>1. Что бот делает при вопросе про симптомы?</h3><p style="margin-top:12px">Не советует и не сохраняет такой текст. При срочных случаях (боль, кровотечение, беременность, лекарства) показывает 112/103 и предлагает связь с администратором.</p></div>
-      <div class="card rv" style="--d:.08s"><h3>2. Откуда он берёт цены?</h3><p style="margin-top:12px">Только из справочника вашего бизнеса. Если нейросеть назвала цену, которой там нет, ответ отбрасывается: бот отвечает по справочнику или зовёт человека.</p></div>
-      <div class="card rv"><h3>3. Что если нейросеть недоступна?</h3><p style="margin-top:12px">Бот продолжает отвечать по справочнику и кнопкам, а после нескольких сбоев подряд на минуту отключает нейросеть.</p></div>
-      <div class="card rv" style="--d:.08s"><h3>4. Какие данные он собирает?</h3><p style="margin-top:12px">Только после нажатия «Согласен»: имя, телефон, услугу и удобное время. В демо-боте команда /forget удаляет данные пользователя, а всё старше 30 дней удаляется автоматически. Для вашего бота сроки хранения и документы фиксируются до запуска.</p></div>
-      <div class="card rv"><h3>5. Кто подтверждает запись?</h3><p style="margin-top:12px">Человек. Администратор получает готовую карточку и подтверждает её кнопкой, клиент получает ответ уже от сотрудника.</p></div>
-      <div class="card rv" style="--d:.08s"><h3>6. Как проверить до оплаты?</h3><p style="margin-top:12px">Откройте демо-бота и задайте ему то, что спросят ваши клиенты вечером: цена, суббота, срочный случай, «позовите человека». Условия, срок и порядок возврата я присылаю письменно до оплаты.</p></div>
+      <div class="card rv"><h3>1. Что бот делает при вопросе про симптомы?</h3><p class="mt12">Не советует и не сохраняет такой текст. При срочных случаях (боль, кровотечение, беременность, лекарства) показывает 112/103 и предлагает связь с администратором.</p></div>
+      <div class="d08 card rv"><h3>2. Откуда он берёт цены?</h3><p class="mt12">Только из справочника вашего бизнеса. Если нейросеть назвала цену, которой там нет, ответ отбрасывается: бот отвечает по справочнику или зовёт человека.</p></div>
+      <div class="card rv"><h3>3. Что если нейросеть недоступна?</h3><p class="mt12">Бот продолжает отвечать по справочнику и кнопкам, а после нескольких сбоев подряд на минуту отключает нейросеть.</p></div>
+      <div class="d08 card rv"><h3>4. Какие данные он собирает?</h3><p class="mt12">Только после нажатия «Согласен»: имя, телефон, услугу и удобное время. В демо-боте команда /forget удаляет данные пользователя, а всё старше 30 дней удаляется автоматически. Для вашего бота сроки хранения и документы фиксируются до запуска.</p></div>
+      <div class="card rv"><h3>5. Кто подтверждает запись?</h3><p class="mt12">Человек. Администратор получает готовую карточку и подтверждает её кнопкой, клиент получает ответ уже от сотрудника.</p></div>
+      <div class="d08 card rv"><h3>6. Как проверить до оплаты?</h3><p class="mt12">Откройте демо-бота и задайте ему то, что спросят ваши клиенты вечером: цена, суббота, срочный случай, «позовите человека». Условия, срок и порядок возврата я присылаю письменно до оплаты.</p></div>
     </div>
-    <div class="cta rv" style="margin-top:34px"><a class="btn btn-gold" href="https://max.ru/se15282588_bot" target="_blank" rel="noopener noreferrer">Задать боту эти вопросы <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    <div class="mt34 cta rv"><a class="btn btn-gold" href="https://max.ru/se15282588_bot" target="_blank" rel="noopener noreferrer">Задать боту эти вопросы <svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
   </div>
 </section>
 
 <section id="faq" aria-labelledby="h-faq">
   <div class="wrap">
-    <div class="sec-h rv" style="text-align:center"><span class="eyebrow">Вопросы</span><h2 id="h-faq">Частые <em>вопросы</em></h2></div>
+    <div class="center sec-h rv"><span class="eyebrow">Вопросы</span><h2 id="h-faq">Частые <em>вопросы</em></h2></div>
     <div class="faq rv">
       <div class="q"><button type="button" aria-expanded="false" aria-controls="a1" id="q1">Бот заменит администратора?<span class="ic" aria-hidden="true"></span></button><div class="a" id="a1" role="region" aria-labelledby="q1"><div><p>Нет. Он берёт вечер, ночь и типовые вопросы, а запись подтверждает человек.</p></div></div></div>
       <div class="q"><button type="button" aria-expanded="false" aria-controls="a2" id="q2">Что с персональными данными?<span class="ic" aria-hidden="true"></span></button><div class="a" id="a2" role="region" aria-labelledby="q2"><div><p>Бот просит только имя, телефон, услугу и удобное время. Сведения о здоровье не собираются. Документы по обработке данных оформляются отдельно, до запуска.</p></div></div></div>
@@ -378,7 +369,7 @@ GOOGLE ANALYTICS — НЕ РЕКОМЕНДУЕТСЯ (РИСК).
   </div>
 </section>
 
-<section id="contacts" aria-labelledby="h-contacts" style="padding-top:0">
+<section id="contacts" aria-labelledby="h-contacts" class="pt0">
   <div class="wrap">
     <div class="sec-h rv"><span class="eyebrow">Контакты</span><h2 id="h-contacts">Давайте <em>поговорим</em></h2><p class="sub">Позвоните, напишите на почту или попробуйте демо-бота. Отвечу и предложу время для разговора на 15 минут.</p></div>
     <div class="contacts">
@@ -389,7 +380,7 @@ GOOGLE ANALYTICS — НЕ РЕКОМЕНДУЕТСЯ (РИСК).
         <a class="c-row" href="https://t.me/vesper_tmn" target="_blank" rel="noopener noreferrer"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4L3 11l6 2.2L11 20l3-4.5 4.5 3.3z"/><path d="M9 13.2L21 4"/></svg></span><span><small>Канал в Telegram</small><b>Наш канал в Telegram</b></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
         <a class="c-row" href="https://max.ru/channel_VesperAI" target="_blank" rel="noopener noreferrer"><span class="ci"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11v2a1 1 0 001 1h2l5 4V6L7 10H5a1 1 0 00-1 1z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg></span><span><small>Канал в MAX</small><b>Наш канал в MAX</b></span><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       </div>
-      <div class="about rv" style="--d:.12s">
+      <div class="d12 about rv">
         <h3>Обо мне</h3>
         <p>Меня зовут Тимофей Елгащин, проект Vesper, я из Тюмени. Настраиваю ИИ-менеджеров заявок для клиник, стоматологий, косметологий и автосервисов.</p>
         <dl class="req">

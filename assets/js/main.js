@@ -15,7 +15,8 @@
     requestAnimationFrame(function(){
       var y=window.scrollY||0, h=root.scrollHeight-window.innerHeight;
       hdr.classList.toggle("scrolled",y>12);
-      prog.style.transform="scaleX("+(h>0?Math.min(1,y/h):0)+")";
+      var next=(h>0?Math.min(1,y/h):0).toFixed(4);
+      if(prog.getAttribute("data-p")!==next) prog.setAttribute("data-p",next);
       ticking=false;
     });
   }
@@ -101,8 +102,9 @@
     [].forEach.call(doc.querySelectorAll(".card"),function(c){
       c.addEventListener("pointermove",function(e){
         var r=c.getBoundingClientRect();
-        c.style.setProperty("--mx",(e.clientX-r.left)+"px");
-        c.style.setProperty("--my",(e.clientY-r.top)+"px");
+        var mx=String(Math.round(e.clientX-r.left)), my=String(Math.round(e.clientY-r.top));
+        if(c.getAttribute("data-mx")!==mx) c.setAttribute("data-mx",mx);
+        if(c.getAttribute("data-my")!==my) c.setAttribute("data-my",my);
       });
     });
   }
