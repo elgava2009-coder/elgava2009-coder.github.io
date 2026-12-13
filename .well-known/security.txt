@@ -1,0 +1,5 @@
+# Сообщения об уязвимостях сайта Vesper
+Contact: mailto:elgava2009@gmail.com
+Expires: 2027-12-12T23:59:59.000Z
+Preferred-Languages: ru, en
+Canonical: https://elgava2009-coder.github.io/.well-known/security.txt

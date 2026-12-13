@@ -10,6 +10,7 @@
   /* ---------- header: scrolled state + progress ---------- */
   var hdr=$("hdr"), prog=$("prog"), ticking=false;
   function onScroll(){
+    if(!hdr||!prog) return;
     if(ticking) return; ticking=true;
     requestAnimationFrame(function(){
       var y=window.scrollY||0, h=root.scrollHeight-window.innerHeight;
@@ -18,20 +19,25 @@
       ticking=false;
     });
   }
-  window.addEventListener("scroll",onScroll,{passive:true}); onScroll();
+  if(hdr&&prog){
+    window.addEventListener("scroll",onScroll,{passive:true});
+    onScroll();
+  }
 
   /* ---------- mobile menu ---------- */
   var burger=$("burger"), menu=$("menu");
-  function setMenu(open){
-    menu.classList.toggle("open",open);
-    burger.setAttribute("aria-expanded",open?"true":"false");
-    burger.setAttribute("aria-label",open?"Закрыть меню":"Открыть меню");
-    doc.body.classList.toggle("lock",open);
+  if(burger&&menu){
+    function setMenu(open){
+      menu.classList.toggle("open",open);
+      burger.setAttribute("aria-expanded",open?"true":"false");
+      burger.setAttribute("aria-label",open?"Закрыть меню":"Открыть меню");
+      doc.body.classList.toggle("lock",open);
+    }
+    burger.addEventListener("click",function(){setMenu(!menu.classList.contains("open"))});
+    menu.addEventListener("click",function(e){if(e.target.closest("a")) setMenu(false)});
+    doc.addEventListener("keydown",function(e){if(e.key==="Escape"&&menu.classList.contains("open")){setMenu(false);burger.focus()}});
+    window.matchMedia("(min-width: 901px)").addEventListener("change",function(m){if(m.matches) setMenu(false)});
   }
-  burger.addEventListener("click",function(){setMenu(!menu.classList.contains("open"))});
-  menu.addEventListener("click",function(e){if(e.target.closest("a")) setMenu(false)});
-  doc.addEventListener("keydown",function(e){if(e.key==="Escape"&&menu.classList.contains("open")){setMenu(false);burger.focus()}});
-  window.matchMedia("(min-width: 901px)").addEventListener("change",function(m){if(m.matches) setMenu(false)});
 
   /* ---------- smooth anchors (works with scroll-padding; closes menu) ---------- */
   doc.addEventListener("click",function(e){
@@ -144,6 +150,10 @@
       reset(); run();
     }
   }
+
+  /* ---------- calculator: stay on the page ---------- */
+  var loss=$("loss-calc");
+  if(loss) loss.addEventListener("submit",function(e){e.preventDefault()});
 
   /* ---------- calculator (animated numbers) ---------- */
   var SUPPORT=9900, SUPPORT_FULL=14900, IMPL=89000, IMPL_FIRST=62300;
